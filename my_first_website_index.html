@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>我的第一个网站 | My First Website</title>
+  <meta name="description" content="一个简洁、现代的一页式网站模板，适合个人主页或小项目展示。" />
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#111827ee; /* gray-900 */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --brand:#22d3ee; /* cyan-400 */
+      --brand-2:#38bdf8; /* sky-400 */
+      --ring:rgba(56,189,248,.5);
+      --shadow:0 10px 25px rgba(0,0,0,.25);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;background:radial-gradient(1200px 600px at 80% -10%,rgba(34,211,238,.12),transparent 60%), radial-gradient(900px 500px at 10% 110%,rgba(56,189,248,.10),transparent 60%), var(--bg); color:var(--text);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1080px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(8px);background:rgba(2,6,23,.5);border-bottom:1px solid rgba(148,163,184,.15);z-index:20}
+    .nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700}
+    .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:inset 0 0 20px rgba(255,255,255,.35), 0 8px 18px rgba(34,211,238,.2)}
+    .menu{display:flex;gap:18px}
+    .menu a{opacity:.85}
+    .menu a:hover{opacity:1}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.0));box-shadow:var(--shadow);transition:.2s}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(148,163,184,.35)}
+
+    .hero{padding:96px 0 64px}
+    .hero .card{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;background:linear-gradient(180deg,rgba(2,6,23,.6),rgba(2,6,23,.3));border:1px solid rgba(148,163,184,.2);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+    .hero h1{font-size:40px;line-height:1.1;margin:0 0 14px}
+    .lead{color:var(--muted);font-size:18px}
+    .tag{display:inline-block;font-size:12px;letter-spacing:.08em;border:1px solid rgba(148,163,184,.25);padding:6px 10px;border-radius:999px;color:#cbd5e1;margin-bottom:14px}
+    .hero .art{min-height:260px;border-radius:16px;background:
+      radial-gradient(220px 120px at 80% 10%,rgba(34,211,238,.25),transparent 70%),
+      radial-gradient(220px 120px at 20% 90%,rgba(56,189,248,.22),transparent 70%),
+      linear-gradient(135deg,rgba(2,132,199,.25),rgba(6,182,212,.2) 40%,transparent 60%),
+      #0b1220; border:1px solid rgba(148,163,184,.18);position:relative;overflow:hidden}
+    .glow{position:absolute;inset:0;filter:blur(40px);background:radial-gradient(400px 200px at 50% 50%,rgba(34,211,238,.18),transparent 60%)}
+
+    section{padding:64px 0;border-top:1px solid rgba(148,163,184,.12)}
+    h2{font-size:26px;margin:0 0 12px}
+    p{color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg,rgba(2,6,23,.55),rgba(2,6,23,.38));border:1px solid rgba(148,163,184,.18);border-radius:var(--radius);padding:18px}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;border:1px solid rgba(148,163,184,.25);padding:2px 6px;border-radius:8px;color:#e2e8f0}
+
+    .projects .item{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;border:1px solid rgba(148,163,184,.18)}
+    .dot{width:10px;height:10px;border-radius:6px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 0 0 6px rgba(56,189,248,.08)}
+
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:rgba(2,6,23,.35);color:var(--text);outline:none}
+    input:focus,textarea:focus{border-color:var(--brand-2);box-shadow:0 0 0 6px var(--ring)}
+    textarea{min-height:120px}
+    footer{padding:40px 0;color:#94a3b8;text-align:center}
+
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+
+    @media (max-width:900px){
+      .hero .card{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo"></span> 我的站点</div>
+      <nav class="menu">
+        <a href="#about">关于我</a>
+        <a href="#features">特点</a>
+        <a href="#projects">项目</a>
+        <a href="#contact" class="btn">联系我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="card">
+        <div>
+          <span class="tag">欢迎来到我的网站</span>
+          <h1>轻松发布你的第一个网站</h1>
+          <p class="lead">这个模板帮你快速起步：清爽的设计、响应式布局、可复用的组件。只需改一改文字和图片，就能上线。</p>
+          <div class="row" style="margin-top:16px">
+            <a class="btn" href="#projects">查看项目</a>
+            <a class="btn" href="#contact">联系我</a>
+          </div>
+          <p style="margin-top:10px;color:#9ca3af">提示：按 <span class="kbd">Ctrl</span> + <span class="kbd">S</span> 保存，直接在浏览器打开 <span class="kbd">index.html</span> 即可预览。</p>
+        </div>
+        <div class="art">
+          <div class="glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>关于我</h2>
+      <p>在这里简单介绍你自己或你的业务目标。你可以放上技能标签（比如前端、数据分析、产品设计），或者一句价值主张。</p>
+      <div class="row" style="margin-top:12px">
+        <span class="kbd">HTML</span>
+        <span class="kbd">CSS</span>
+        <span class="kbd">JavaScript</span>
+        <span class="kbd">UI/UX</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>网站特点</h2>
+      <p>本模板内置基础组件，便于快速扩展。</p>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h3>现代风格</h3>
+          <p>柔和阴影、圆角与渐变，让你的页面看起来既专业又不失个性。</p>
+        </div>
+        <div class="card">
+          <h3>移动优先</h3>
+          <p>已对手机端优化，开箱即用，无需额外适配。</p>
+        </div>
+        <div class="card">
+          <h3>易于定制</h3>
+          <p>通过改动少量变量与文案，即可换主题色、加区块。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2>项目/服务</h2>
+      <p>列出你的代表作或提供的服务。可复制下方卡片继续添加。</p>
+      <div class="grid" style="margin-top:12px">
+        <div class="item">
+          <div class="dot"></div>
+          <div>
+            <strong>项目 A</strong>
+            <div class="muted">一个简洁的组件展示页</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="dot"></div>
+          <div>
+            <strong>项目 B</strong>
+            <div class="muted">小工具或脚本集合</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="dot"></div>
+          <div>
+            <strong>服务 C</strong>
+            <div class="muted">例如：咨询 / 设计 / 开发</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>联系我</h2>
+      <p>没有后端？没关系。你可以启用 <em>mailto:</em> 或使用表单托管服务。下面是一个示例（当前将打开邮件客户端）。</p>
+      <form onsubmit="return sendMail(event)">
+        <input id="name" placeholder="你的名字" required />
+        <input id="email" type="email" placeholder="你的邮箱" required />
+        <textarea id="msg" placeholder="想对我说的话" required></textarea>
+        <button class="btn" type="submit">发送</button>
+      </form>
+      <script>
+        function sendMail(e){
+          e.preventDefault();
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const msg = document.getElementById('msg').value.trim();
+          const body = encodeURIComponent(`姓名：${name}%0A邮箱：${email}%0A%0A${msg}`);
+          window.location.href = `mailto:you@example.com?subject=网站联系&body=${body}`;
+          return false;
+        }
+      </script>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="y"></span> 你的名字. 由纯 HTML/CSS/JS 驱动。</div>
+    <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+  </footer>
+</body>
+</html>
